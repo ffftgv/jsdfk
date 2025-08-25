@@ -1,0 +1,109 @@
+@import url('../public_assets/global.css');
+
+body{
+    padding: 24px;
+    user-select: auto;
+}
+
+.container{
+    align-items: normal;
+    width: 75%;
+    gap: 24px;
+}
+.boxes{
+    width: 75%;
+    margin: 0 auto;
+}
+@media screen and (max-width: 768px) {
+    .container{
+        width: 100%;
+    }
+}
+.boxes :is(.v-box, .h-box){
+    align-items: normal;
+    gap: 10px;
+    flex: 1;
+}
+.boxes :is(.v-box, .h-box) > mdui-card{
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+}
+
+.intros, .sens{
+    padding: 15px 43px;
+    width: calc(100% - 28px);
+    position: relative;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.intros h3, .intros p, .sens h3, .sens p, .sens h6{
+    text-align: center;
+    margin: 0;
+    width: 100%;
+    word-break: break-all;
+    white-space: pre-wrap;
+    max-height: 50vh;
+    overflow-y: auto;
+    /* scrollbar-width: none; */
+}
+/* .intros h3::-webkit-scrollbar, .intros p::-webkit-scrollbar, .sens h3::-webkit-scrollbar, .sens p::-webkit-scrollbar, .sens h6::-webkit-scrollbar{
+    display: none;
+} */
+.intros mdui-fab, .sens mdui-fab{
+    position: absolute;
+    right: -28px;
+    bottom: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.sens h6{
+    color: var(--mdui-color-outline);
+    font-weight: 300;
+    opacity: 0.5;
+}
+
+mdui-top-app-bar-title, .intros h3, .sens h3, .lifelog-title, .lifelog-cards h3{
+    user-select: none;
+}
+
+.lifelog-title{
+    margin: 0;
+    font-weight: 500;
+}
+.lifelog-subtitle{
+    font-weight: 200;
+    font-size: 1.25rem;
+}
+.lifelog-cards{
+    align-items: flex-start;
+    gap: 10px;
+}
+.lifelog-cards mdui-card{
+    flex: 1;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+.lifelog-cards h3, .lifelog-cards p{
+    margin: 0;
+    word-break: break-all;
+    width: 100%;
+}
+mdui-list-item::part(container){
+    cursor: none;
+}
+th, td{
+    word-break: break-all;
+}
+.lifelog-cards mdui-card > div.h-box{
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
